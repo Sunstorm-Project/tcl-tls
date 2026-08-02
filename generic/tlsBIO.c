@@ -611,9 +611,11 @@ BIO *BIO_new_tcl(State *statePtr, int flags) {
 int BIO_cleanup () {
     dprintf("BIO_cleanup() called");
 
+    /* Don't use since TCL calls exit handler before closing open channels.
+	OpenSSL will cleanup in OPENSSL_cleanup() run by atexit(). */
     if (BioMethods != NULL) {
-	BIO_meth_free(BioMethods);
-	BioMethods = NULL;
+/*	BIO_meth_free(BioMethods);
+	BioMethods = NULL;*/
     }
     return TCL_OK;
 }
