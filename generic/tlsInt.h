@@ -51,7 +51,7 @@
 /*
  * Backwards compatibility for size type change
  */
-#if TCL_MAJOR_VERSION == 8 && TCL_MINOR_VERSION < 7
+#if TCL_MAJOR_VERSION < 9
     #include <limits.h>
     #ifndef TCL_SIZE_MAX
     #define TCL_SIZE_MAX INT_MAX
