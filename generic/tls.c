@@ -1625,11 +1625,15 @@ ImportObjCmd(
 	int is_name = 0;
 	size_t slen = strlen(servername);
 
-	for (size_t i = 0; i < slen; i++) {
-	    if ((servername[i] < '0' || servername[i] > '9') &&
-		servername[i] != '.' && servername[i] != ':') {
-		is_name = 1;
-		break;
+	if (strchr(servername, ':')) {
+	    /* IPv6 */
+	    is_name = 0;
+	} else {
+	    for (size_t i = 0; i < slen; i++) {
+		if ((servername[i] < '0' || servername[i] > '9') && servername[i] != '.') {
+		    is_name = 1;
+		    break;
+		}
 	    }
 	}
 	if (is_name) {
