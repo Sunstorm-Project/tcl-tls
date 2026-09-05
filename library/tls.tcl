@@ -50,7 +50,7 @@ namespace eval tls {
 	{* -post_handshake iopts 1}
 	{* -request iopts 1}
 	{* -require iopts 1}
-	{* -securitylevel iopts 1}
+	{* -security_level iopts 1}
 	{* -autoservername discardOpts 1}
 	{* -server iopts 1}
 	{* -servername iopts 1}
