@@ -706,6 +706,7 @@ AC_DEFUN([TEA_PROG_WISH], [
     AC_SUBST(WISH_PROG)
 ])
 
+
 #------------------------------------------------------------------------
 # TEA_ENABLE_SHARED --
 #
