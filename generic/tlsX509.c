@@ -139,7 +139,13 @@ Tcl_Obj *Tls_x509Identifier(const ASN1_OCTET_STRING *astring) {
     Tcl_Obj *resultObj = NULL;
 
     if (astring != NULL) {
-	resultObj = String_to_Hex(ASN1_STRING_get0_data(astring), ASN1_STRING_length(astring));
+#if OPENSSL_VERSION_NUMBER < 0x40100000L
+	resultObj = String_to_Hex(ASN1_STRING_get0_data(astring),
+	    ASN1_STRING_length(astring));
+#else
+	resultObj = String_to_Hex(ASN1_STRING_get0_data(astring),
+	    (int) ASN1_STRING_get_length(astring));
+#endif
     }
     return resultObj;
 }
@@ -415,8 +421,15 @@ Tcl_Obj *Tls_x509CrlDp(Tcl_Interp *interp, X509 *cert) {
 		    const ASN1_STRING *uri = (const ASN1_STRING *)GENERAL_NAME_get0_value(gen, &type);
 #endif
 		    if (type == GEN_URI || type == GEN_DNS) {
+#if OPENSSL_VERSION_NUMBER < 0x40100000L
 			LAPPEND_STR(interp, resultObj, (char *) NULL,
-			    (char *) ASN1_STRING_get0_data(uri), (Tcl_Size) ASN1_STRING_length(uri));
+			    (char *) ASN1_STRING_get0_data(uri),
+			    (Tcl_Size) ASN1_STRING_length(uri));
+#else
+			LAPPEND_STR(interp, resultObj, (char *) NULL,
+			    (char *) ASN1_STRING_get0_data(uri),
+			    (Tcl_Size) ASN1_STRING_get_length(uri));
+#endif
 		    }
 		}
 	    } else if (distpoint->type == 1) {
@@ -429,8 +442,15 @@ Tcl_Obj *Tls_x509CrlDp(Tcl_Interp *interp, X509 *cert) {
 #else
 		    const ASN1_STRING *d = X509_NAME_ENTRY_get_data(e);
 #endif
+#if OPENSSL_VERSION_NUMBER < 0x40100000L
 		    LAPPEND_STR(interp, resultObj, (char *) NULL,
-			(char *) ASN1_STRING_get0_data(d), (Tcl_Size) ASN1_STRING_length(d));
+		        (char *) ASN1_STRING_get0_data(d),
+			(Tcl_Size) ASN1_STRING_length(d));
+#else
+		    LAPPEND_STR(interp, resultObj, (char *) NULL,
+		        (char *) ASN1_STRING_get0_data(d),
+			(Tcl_Size) ASN1_STRING_get_length(d));
+#endif
 		}
 	    }
 	}
@@ -564,8 +584,13 @@ Tcl_Obj *Tls_NewX509Obj(Tcl_Interp *interp, X509 *cert, int all) {
 	sig_nid = OBJ_obj2nid(sig_alg->algorithm);
 	LAPPEND_STR(interp, resultObj, "signatureAlgorithm", OBJ_nid2ln(sig_nid), -1);
 	if (sig_nid != NID_undef) {
+#if OPENSSL_VERSION_NUMBER < 0x40100000L
 	    LAPPEND_OBJ(interp, resultObj, "signatureValue",
 		String_to_Hex(ASN1_STRING_get0_data(sig), ASN1_STRING_length(sig)));
+#else
+	    LAPPEND_OBJ(interp, resultObj, "signatureValue",
+		String_to_Hex(ASN1_STRING_get0_data(sig), (int)ASN1_STRING_get_length(sig)));
+#endif
 	} else {
 	    LAPPEND_STR(interp, resultObj, "signatureValue", "", 0);
 	}
@@ -626,8 +651,15 @@ Tcl_Obj *Tls_NewX509Obj(Tcl_Interp *interp, X509 *cert, int all) {
 	LAPPEND_INT(interp, resultObj, "bits", bits); /* Effective security bits */
 
 	key = X509_get0_pubkey_bitstr(cert);
+#if OPENSSL_VERSION_NUMBER < 0x40100000L
 	LAPPEND_OBJ(interp, resultObj, "publicKey",
-	    String_to_Hex(ASN1_STRING_get0_data(key), ASN1_STRING_length(key)));
+	    String_to_Hex(ASN1_STRING_get0_data(key),
+	    ASN1_STRING_length(key)));
+#else
+	LAPPEND_OBJ(interp, resultObj, "publicKey",
+	    String_to_Hex(ASN1_STRING_get0_data(key),
+	    (int)ASN1_STRING_get_length(key)));
+#endif
 
 	if (X509_pubkey_digest(cert, EVP_get_digestbynid(pknid), (unsigned char *)buffer, &n)) {
 	    LAPPEND_OBJ(interp, resultObj, "publicKeyHash", String_to_Hex((const unsigned char *)buffer, (int) n));
@@ -666,16 +698,30 @@ Tcl_Obj *Tls_NewX509Obj(Tcl_Interp *interp, X509 *cert, int all) {
 
 	Tcl_ListObjAppendElement(interp, resultObj, Tcl_NewStringObj("issuerUniqueId", -1));
 	if (iuid != NULL) {
+#if OPENSSL_VERSION_NUMBER < 0x40100000L
 	    Tcl_ListObjAppendElement(interp, resultObj,
-		Tcl_NewByteArrayObj(ASN1_STRING_get0_data(iuid), (Tcl_Size) ASN1_STRING_length(iuid)));
+		Tcl_NewByteArrayObj(ASN1_STRING_get0_data(iuid),
+		(Tcl_Size) ASN1_STRING_length(iuid)));
+#else
+	    Tcl_ListObjAppendElement(interp, resultObj,
+		Tcl_NewByteArrayObj(ASN1_STRING_get0_data(iuid),
+		(Tcl_Size) ASN1_STRING_get_length(iuid)));
+#endif
 	} else {
 	    Tcl_ListObjAppendElement(interp, resultObj, Tcl_NewStringObj("", -1));
 	}
 
 	Tcl_ListObjAppendElement(interp, resultObj, Tcl_NewStringObj("subjectUniqueId", -1));
 	if (suid != NULL) {
+#if OPENSSL_VERSION_NUMBER < 0x40100000L
 	    Tcl_ListObjAppendElement(interp, resultObj,
-		Tcl_NewByteArrayObj(ASN1_STRING_get0_data(suid), (Tcl_Size) ASN1_STRING_length(suid)));
+		Tcl_NewByteArrayObj(ASN1_STRING_get0_data(suid),
+		(Tcl_Size) ASN1_STRING_length(suid)));
+#else
+	    Tcl_ListObjAppendElement(interp, resultObj,
+		Tcl_NewByteArrayObj(ASN1_STRING_get0_data(suid),
+		(Tcl_Size) ASN1_STRING_get_length(suid)));
+#endif
 	} else {
 	    Tcl_ListObjAppendElement(interp, resultObj, Tcl_NewStringObj("", -1));
 	}

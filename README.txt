@@ -46,11 +46,11 @@ to compile both separately then install them with the compatible TCL versions.
 OpenSSL
 -------
 
-This package is compatible with OpenSSL v1.1.1 or later including the 3.x and
-4.0 releases. OpenSSL 3.2 or later is preferred on Windows.
+This package is compatible with OpenSSL v1.1.1 or later including the 3.x, 4.0,
+and 4.1 releases. OpenSSL 3.2 or later is preferred on Windows.
 See http://www.openssl.org/. Please note that there are a few API
 incompatibilities between OpenSSL 1.1.1 and 3.x, so if this extension is built
-against OpenSSL 1.1.1 it is not binary compatible with OpenSSL 3.x or vice
+against OpenSSL 1.1.1 it is not binary compatible with OpenSSL 3 and 4 or vice
 versa.
 
 TCLTLS
@@ -126,10 +126,12 @@ If installing with MinGW, use the TEA build process. If using MS Visual C
 Certificate Validation
 ----------------------
 
-If OpenSSL is not installed on the system, the Certificate Authority (CA)
-provided certificates must be downloaded and installed with the software.
-These are used for certificate validation. The CURL team makes them available
-at https://curl.se/docs/caextract.html. Look for the cacert.pem file.
+If OpenSSL is not installed on the system or the Certificate Authority (CA)
+certificates are not available in PEM format, the CA certificates must be
+downloaded and installed with the software. These are required since they are
+used for certificate validation. The CURL team makes them available at
+https://curl.se/docs/caextract.html. Look for the cacert.pem file. This file
+is updated on a regular basis.
 
 
 Copyrights
