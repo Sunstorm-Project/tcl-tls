@@ -3319,7 +3319,7 @@ Tls_Free(
 #  define STRINGIFY1(x) #x
 #endif
 
-int
+static int
 BuildInfoCommand(
     Tcl_Interp* interp)		/* Tcl interpreter */
 {
