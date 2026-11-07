@@ -1275,6 +1275,35 @@ static int TlsNotifyProc(
 /*
  *-----------------------------------------------------------------------------
  *
+ * TlsThreadProc --
+ *
+ *	This procedure is invoked by the generic IO level to notify the channel
+ *	that the IO channel has been moved to a different tread.
+ *
+ * Results:
+ *	None.
+ *
+ * Side effects:
+ *	Cancels any pending timers.
+ *
+ *-----------------------------------------------------------------------------
+ */
+static void TlsThreadProc(
+    ClientData instanceData,	/* Connection state info */
+    int action)			/* Thread change action. */
+{
+    State *statePtr = (State *) instanceData;
+
+    /* The timer belongs to the thread which loses the channel. */
+    if (action == TCL_CHANNEL_THREAD_REMOVE && statePtr->timer) {
+	Tcl_DeleteTimerHandler(statePtr->timer);
+	statePtr->timer = NULL;
+    }
+}
+
+/*
+ *-----------------------------------------------------------------------------
+ *
  * Tls_ChannelType --
  *
  *	Defines the TLS channel driver handlers for this channel type.
@@ -1303,7 +1332,7 @@ static const Tcl_ChannelType tlsChannelType = {
     NULL,			/* Flush proc */
     TlsNotifyProc,		/* Handling of events bubbling up */
     NULL,			/* Wide seek proc */
-    NULL,			/* Thread action */
+    TlsThreadProc,		/* Thread action */
     NULL			/* Truncate */
 };
 
