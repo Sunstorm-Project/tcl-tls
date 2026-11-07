@@ -1095,7 +1095,7 @@ CiphersObjCmd(
 		default:
 		    version = -1;
 		}
-        }
+	}
 
 	if (version < 0) {
 	    Tcl_AppendResult(interp, protocols[index], ": protocol not supported", (char *)NULL);
@@ -1937,7 +1937,10 @@ TlsLoadClientCAFileFromMemory(
     if (in == NULL) {
 	goto cleanup;
     }
-    Tcl_SetChannelOption(interp, in, "-encoding", "binary");
+    if (Tcl_SetChannelOption(interp, in, "-translation", "binary") != TCL_OK) {
+	Tcl_Close(interp, in);
+	goto cleanup;
+    }
     buf = Tcl_NewObj();
     Tcl_IncrRefCount(buf);
 
