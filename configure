@@ -5825,7 +5825,7 @@ printf '%s\n' "$ac_cv_c_bigendian" >&6; }
 #--------------------------------------------------------------------
 
 
-    CLEANFILES="$CLEANFILES pkgIndex.tcl generic/tls.tcl.h tlsUuid.h"
+    CLEANFILES="$CLEANFILES pkgIndex.tcl generic/tls.tcl.h tlsUuid.h tlsConfig.sh"
 
 
 if test "${TEA_PLATFORM}" = "windows" ; then
@@ -10305,9 +10305,7 @@ fi
 # substituting the AC variables in. Include these here.
 #--------------------------------------------------------------------
 
-ac_config_files="$ac_config_files Makefile pkgIndex.tcl"
-
-#AC_CONFIG_FILES([tlsConfig.sh])
+ac_config_files="$ac_config_files Makefile pkgIndex.tcl tlsConfig.sh"
 
 #--------------------------------------------------------------------
 # Finally, substitute all of the various values into the files
@@ -10970,6 +10968,7 @@ do
   case $ac_config_target in
     "Makefile") CONFIG_FILES="$CONFIG_FILES Makefile" ;;
     "pkgIndex.tcl") CONFIG_FILES="$CONFIG_FILES pkgIndex.tcl" ;;
+    "tlsConfig.sh") CONFIG_FILES="$CONFIG_FILES tlsConfig.sh" ;;
 
   *) as_fn_error $? "invalid argument: '$ac_config_target'" "$LINENO" 5;;
   esac

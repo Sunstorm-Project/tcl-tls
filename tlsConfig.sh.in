@@ -1,0 +1,73 @@
+# tlsConfig.sh --
+#
+# This shell script (for sh) is generated automatically by TclTLS's
+# configure script.  It will create shell variables for some of the
+# configuration options discovered by the configure script. This
+# script is intended to be included by the configure scripts for
+# TclTLS extensions so that they don't have to figure this all
+# out for themselves.  This file does not duplicate information
+# already provided by tclConfig.sh and tkConfig.sh, so you may need
+# to use them in addition to this one.
+#
+# The information in this file is specific to a single platform.
+#
+
+#
+# TclTLS version number.
+#
+tls_VERSION='@PACKAGE_VERSION@'
+
+# The name of the TclTLS library (may be either a .a file or a shared library):
+tls_LIB_FILE=@PKG_LIB_FILE@
+
+#
+# String to pass to linker to pick up the TclTLS library from its
+# build directory.
+#
+tls_BUILD_LIB_SPEC='@tls_BUILD_LIB_SPEC@'
+
+#
+# String to pass to linker to pick up the TclTLS library from its
+# installed directory.
+#
+tls_LIB_SPEC='@tls_LIB_SPEC@'
+
+#
+# The name of the TclTLS stub library (a .a file):
+#
+tls_STUB_LIB_FILE=@PKG_STUB_LIB_FILE@
+
+#
+# String to pass to linker to pick up the TclTLS stub library from its
+# build directory.
+#
+tls_BUILD_STUB_LIB_SPEC='@tls_BUILD_STUB_LIB_SPEC@'
+
+#
+# String to pass to linker to pick up the TclTLS stub library from its
+# installed directory.
+#
+tls_STUB_LIB_SPEC='@tls_STUB_LIB_SPEC@'
+
+#
+# String to pass to linker to pick up the TclTLS stub library from its
+# build directory.
+#
+tls_BUILD_STUB_LIB_PATH='@tls_BUILD_STUB_LIB_PATH@'
+
+#
+# String to pass to linker to pick up the TclTLS stub library from its
+# installed directory.
+#
+tls_STUB_LIB_PATH='@tls_STUB_LIB_PATH@'
+
+#
+# Location of the top-level source directories from which TclTLS
+# was built.  This is the directory that contains generic, unix,
+# win etc. If TclTLS was compiled in a different place than the 
+# directory containing the source files, this points to the 
+# location of the sources, not the location where TclTLS was compiled.
+#
+tls_SRC_DIR='@srcdir@'
+
+# EOF

@@ -85,7 +85,7 @@ TEA_ADD_TCL_SOURCES([library/tls.tcl license.terms README.txt])
 # TEA_ADD_* any platform specific compiler/build info here.
 #--------------------------------------------------------------------
 
-TEA_ADD_CLEANFILES([pkgIndex.tcl generic/tls.tcl.h tlsUuid.h])
+TEA_ADD_CLEANFILES([pkgIndex.tcl generic/tls.tcl.h tlsUuid.h tlsConfig.sh])
 
 if test "${TEA_PLATFORM}" = "windows" ; then
     TEA_ADD_CLEANFILES([*.lib *.dll *.exp *.ilk *.pdb vc*.pch])
@@ -211,8 +211,7 @@ TEA_PROG_DTPLITE
 # substituting the AC variables in. Include these here.
 #--------------------------------------------------------------------
 
-AC_CONFIG_FILES([Makefile pkgIndex.tcl])
-#AC_CONFIG_FILES([tlsConfig.sh])
+AC_CONFIG_FILES([Makefile pkgIndex.tcl tlsConfig.sh])
 
 #--------------------------------------------------------------------
 # Finally, substitute all of the various values into the files
