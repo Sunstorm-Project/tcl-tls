@@ -94,7 +94,7 @@ script options, plus:
 If either TCL or OpenSSL are installed in non-standard locations, the following
 configure options are available. For all options, see ./configure --help.
 
-  --with-tcl=<dir>			path to where tclCondig.sh file resides
+  --with-tcl=<dir>			path to where tclConfig.sh file resides
   --with-tclinclude=<dir>		directory containing the public Tcl header files
   --with-openssl-dir=<dir>		path to root directory of OpenSSL installation
   --with-openssl-includedir=<dir>	path to include directory of OpenSSL installation

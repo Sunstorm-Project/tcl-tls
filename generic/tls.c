@@ -499,7 +499,8 @@ Tls_Error(
  *-------------------------------------------------------------------
  */
 
-void KeyLogCallback(
+static void
+KeyLogCallback(
     TCL_UNUSED(const SSL *),	/* Client state for TLS socket */
     const char *line)		/* Key data to be logged */
 {
@@ -2573,7 +2574,8 @@ StatusObjCmd(
  *-------------------------------------------------------------------
  */
 
-static int ConnectionInfoObjCmd(
+static int
+ConnectionInfoObjCmd(
     TCL_UNUSED(ClientData),	/* Client data */
     Tcl_Interp *interp,		/* Tcl interpreter */
     int objc,			/* Arg count */
@@ -3209,7 +3211,8 @@ done:	    if (k_C != NULL) {
  *-------------------------------------------------------------------
  */
 
-void Tls_Clean(
+static void
+Tls_Clean(
     State *statePtr)		/* Client state for TLS socket */
 {
     int do_release = 0;
@@ -3402,7 +3405,8 @@ BuildInfoCommand(
  *------------------------------------------------------*
  */
 
-void TlsLibShutdown(
+static void
+TlsLibShutdown(
     TCL_UNUSED(ClientData))
 {
     dprintf("Called");
@@ -3426,7 +3430,8 @@ void TlsLibShutdown(
  *------------------------------------------------------*
  */
 
-static int TlsLibInit() {
+static int
+TlsLibInit() {
     static int initialized = 0;
 
     dprintf("Called");
@@ -3477,7 +3482,8 @@ static const char tlsTclInitScript[] = {
 #define MIN_VERSION "8.5"
 #endif
 
-DLLEXPORT int Tls_Init(
+DLLEXPORT int
+Tls_Init(
     Tcl_Interp *interp)		/* Tcl interpreter */
 {
 
@@ -3536,7 +3542,8 @@ DLLEXPORT int Tls_Init(
  *-------------------------------------------------------------------
  */
 
-DLLEXPORT int Tls_SafeInit(
+DLLEXPORT int
+Tls_SafeInit(
     Tcl_Interp *interp)		/* Tcl interpreter */
 {
     dprintf("Called");

@@ -34,7 +34,11 @@
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *String_to_Hex(const unsigned char *input, int ilen) {
+static Tcl_Obj *
+String_to_Hex(
+    const unsigned char *input,
+    int ilen)
+{
     const unsigned char *iptr = input;
     Tcl_Obj *resultObj = Tcl_NewByteArrayObj(NULL, 0);
     unsigned char *data = Tcl_SetByteArrayLength(resultObj, (Tcl_Size)ilen*2);
@@ -67,7 +71,13 @@ Tcl_Obj *String_to_Hex(const unsigned char *input, int ilen) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Size BIO_to_Buffer(int result, BIO *bio, void *output, int olen) {
+static Tcl_Size
+BIO_to_Buffer(
+    int result,
+    BIO *bio,
+    void *output,
+    int olen)
+{
     Tcl_Size len = 0;
     int pending = BIO_pending(bio);
 
@@ -96,7 +106,11 @@ Tcl_Size BIO_to_Buffer(int result, BIO *bio, void *output, int olen) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509Extensions(Tcl_Interp *interp, X509 *cert) {
+static Tcl_Obj *
+Tls_x509Extensions(
+    Tcl_Interp *interp,
+    X509 *cert)
+{
     const STACK_OF(X509_EXTENSION) *exts;
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
 
@@ -135,7 +149,10 @@ Tcl_Obj *Tls_x509Extensions(Tcl_Interp *interp, X509 *cert) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509Identifier(const ASN1_OCTET_STRING *astring) {
+static Tcl_Obj *
+Tls_x509Identifier(
+    const ASN1_OCTET_STRING *astring)
+{
     Tcl_Obj *resultObj = NULL;
 
     if (astring != NULL) {
@@ -165,7 +182,12 @@ Tcl_Obj *Tls_x509Identifier(const ASN1_OCTET_STRING *astring) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509KeyUsage(Tcl_Interp *interp, X509 *cert, uint32_t xflags) {
+static Tcl_Obj *
+Tls_x509KeyUsage(
+    Tcl_Interp *interp,
+    X509 *cert,
+    uint32_t xflags)
+{
     uint32_t usage = X509_get_key_usage(cert);
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
 
@@ -222,7 +244,10 @@ Tcl_Obj *Tls_x509KeyUsage(Tcl_Interp *interp, X509 *cert, uint32_t xflags) {
  *
  *-----------------------------------------------------------------------------
  */
-const char *Tls_x509Purpose(X509 *cert) {
+static const char *
+Tls_x509Purpose(
+    X509 *cert)
+{
     const char *purpose = NULL;
 
     if (X509_check_purpose(cert, X509_PURPOSE_SSL_CLIENT, 0) > 0) {
@@ -264,7 +289,11 @@ const char *Tls_x509Purpose(X509 *cert) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509Purposes(Tcl_Interp *interp, X509 *cert) {
+static Tcl_Obj *
+    Tls_x509Purposes(
+    Tcl_Interp *interp,
+    X509 *cert)
+{
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
     X509_PURPOSE *ptmp;
 
@@ -301,7 +330,13 @@ Tcl_Obj *Tls_x509Purposes(Tcl_Interp *interp, X509 *cert) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509Names(Tcl_Interp *interp, X509 *cert, int nid, BIO *bio) {
+static Tcl_Obj *
+Tls_x509Names(
+    Tcl_Interp *interp,
+    X509 *cert,
+    int nid,
+    BIO *bio)
+{
     STACK_OF(GENERAL_NAME) *names;
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
     Tcl_Size len;
@@ -338,7 +373,12 @@ Tcl_Obj *Tls_x509Names(Tcl_Interp *interp, X509 *cert, int nid, BIO *bio) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509ExtKeyUsage(Tcl_Interp *interp, X509 *cert, uint32_t xflags) {
+static Tcl_Obj *
+Tls_x509ExtKeyUsage(
+    Tcl_Interp *interp,
+    X509 *cert,
+    uint32_t xflags)
+{
     uint32_t usage = X509_get_key_usage(cert);
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
 
@@ -397,7 +437,11 @@ Tcl_Obj *Tls_x509ExtKeyUsage(Tcl_Interp *interp, X509 *cert, uint32_t xflags) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509CrlDp(Tcl_Interp *interp, X509 *cert) {
+static Tcl_Obj *
+Tls_x509CrlDp(
+    Tcl_Interp *interp,
+    X509 *cert)
+{
     STACK_OF(DIST_POINT) *dps;
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
 
@@ -474,7 +518,11 @@ Tcl_Obj *Tls_x509CrlDp(Tcl_Interp *interp, X509 *cert) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509Oscp(Tcl_Interp *interp, X509 *cert) {
+static Tcl_Obj *
+Tls_x509Oscp(
+    Tcl_Interp *interp,
+    X509 *cert)
+{
     STACK_OF(OPENSSL_STRING) *ocsp;
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
 
@@ -506,7 +554,11 @@ Tcl_Obj *Tls_x509Oscp(Tcl_Interp *interp, X509 *cert) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_x509CaIssuers(Tcl_Interp *interp, X509 *cert) {
+static Tcl_Obj *
+Tls_x509CaIssuers(
+    Tcl_Interp *interp,
+    X509 *cert)
+{
     STACK_OF(ACCESS_DESCRIPTION) *ads;
     ACCESS_DESCRIPTION *ad;
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
@@ -549,7 +601,12 @@ Tcl_Obj *Tls_x509CaIssuers(Tcl_Interp *interp, X509 *cert) {
  *
  *-----------------------------------------------------------------------------
  */
-Tcl_Obj *Tls_NewX509Obj(Tcl_Interp *interp, X509 *cert, int all) {
+Tcl_Obj *
+Tls_NewX509Obj(
+    Tcl_Interp *interp,
+    X509 *cert,
+    int all)
+{
     Tcl_Obj *resultObj = Tcl_NewListObj(0, NULL);
     BIO *bio = BIO_new(BIO_s_mem());
     int mdnid, pknid, bits;
