@@ -32,34 +32,37 @@ tls_BUILD_LIB_SPEC='@tls_BUILD_LIB_SPEC@'
 #
 tls_LIB_SPEC='@tls_LIB_SPEC@'
 
+# Use the following with TEA_ADD_STUB_SOURCES
+
 #
 # The name of the TclTLS stub library (a .a file):
 #
-tls_STUB_LIB_FILE=@PKG_STUB_LIB_FILE@
+#tls_STUB_LIB_FILE=@PKG_STUB_LIB_FILE@
 
 #
 # String to pass to linker to pick up the TclTLS stub library from its
 # build directory.
 #
-tls_BUILD_STUB_LIB_SPEC='@tls_BUILD_STUB_LIB_SPEC@'
+#tls_BUILD_STUB_LIB_SPEC='@tls_BUILD_STUB_LIB_SPEC@'
 
 #
 # String to pass to linker to pick up the TclTLS stub library from its
 # installed directory.
 #
-tls_STUB_LIB_SPEC='@tls_STUB_LIB_SPEC@'
+#tls_STUB_LIB_SPEC='@tls_STUB_LIB_SPEC@'
 
 #
 # String to pass to linker to pick up the TclTLS stub library from its
 # build directory.
 #
-tls_BUILD_STUB_LIB_PATH='@tls_BUILD_STUB_LIB_PATH@'
+#tls_BUILD_STUB_LIB_PATH='@tls_BUILD_STUB_LIB_PATH@'
 
 #
 # String to pass to linker to pick up the TclTLS stub library from its
 # installed directory.
 #
-tls_STUB_LIB_PATH='@tls_STUB_LIB_PATH@'
+#tls_STUB_LIB_PATH='@tls_STUB_LIB_PATH@'
+
 
 #
 # Location of the top-level source directories from which TclTLS
