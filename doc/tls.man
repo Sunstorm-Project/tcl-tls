@@ -938,7 +938,7 @@ Example #1: Download a web page
 package require http
 package require tls
 
-set url "https://www.tcl.tk/"
+set url "https://www.tcl-lang.org/"
 http::register https 443 [list ::tls::socket -autoservername 1 -require 1]
 
 # Get URL

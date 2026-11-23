@@ -844,7 +844,7 @@ needed. See the &quot;<b class="file">demos</b>&quot; directory for more example
 <pre class="doctools_example">
 package require http
 package require tls
-set url &quot;https://www.tcl.tk/&quot;
+set url &quot;https://www.tcl-lang.org/&quot;
 http::register https 443 [list ::tls::socket -autoservername 1 -require 1]
 # Get URL
 set token [http::geturl $url]
